@@ -6,18 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>План гри Волейбол 2027-2028 н. р.</title>
     <link rel="stylesheet" href="./style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
 </head>
 
 <body>
-    <nav aria-label="Основна навігація">
-        <ul>
-            <li><a href="#roztanovka-komandu">Розстановка</a></li>
-            <li><a href="#pryiom-zakhist">Прийом і захист</a></li>
-            <li><a href="#napad">Напад</a></li>
-            <li><a href="#rotatsiyi">Ротації</a></li>
-            <li><a href="#zaminy">Заміни</a></li>
-            <li><a href="#taktichna-infografika">Тактична схема</a></li>
-        </ul>
+    <nav class="main-nav" aria-label="Основна навігація">
+        <a class="nav-brand" href="#roztanovka-komandu" aria-label="На початок">
+            <span class="ball-mark" aria-hidden="true"><i></i></span>
+            <span>
+                <strong>Volleyball</strong>
+                <small>Тактичний план</small>
+            </span>
+        </a>
+        <div class="nav-links">
+            <a class="active" href="#roztanovka-komandu"><span>01</span>Розстановка</a>
+            <a href="#pryiom-zakhist"><span>02</span>Прийом і захист</a>
+            <a href="#napad"><span>03</span>Напад</a>
+            <a href="#rotatsiyi"><span>04</span>Ротації</a>
+            <a href="#zaminy"><span>05</span>Заміни</a>
+            <a href="#taktichna-infografika"><span>06</span>Тактична схема</a>
+        </div>
     </nav>
     <header>
         <h1>План гри для гравців змагань</h1>
@@ -26,9 +34,20 @@
     <main>
         <section id="roztanovka-komandu">
             <h2>Початкова розстановка команди</h2>
-            <div class="scheme-frame">
-                <img src="./Схема волейбольної команди на майданчику.png"
-                    alt="Схема розстановки волейбольної команди на майданчику">
+            <div class="flip-photo scheme-frame" tabindex="0"
+                aria-label="Наведіть або торкніться фото, щоб перевернути розстановку">
+                <div class="flip-photo-inner">
+                    <div class="flip-photo-front">
+                        <img src="./Схема волейбольної команди на майданчику.png"
+                            alt="Схема розстановки волейбольної команди на майданчику">
+                    </div>
+                    <div class="flip-photo-back">
+                        <span class="back-number">1</span>
+                        <h3>1 розстановка</h3>
+                        <p>Ліберо керує захистом із задньої лінії. Зв'язка орієнтується на атаки центрального блокуючого,
+                            діагонального й догравщика, а команда обирає блок і напрямок захисту.</p>
+                    </div>
+                </div>
             </div>
             <p class="intro">
                 Ця схема дає чіткий простір для прийому, захисту і швидкої атаки.
@@ -81,9 +100,20 @@
 
         <section id="taktichna-infografika" class="infographic-section">
             <h2>Тактична інфографіка команди</h2>
-            <div class="infographic-frame">
-                <img src="./Тактична інфографіка волейбольних команд.png"
-                    alt="Тактична інфографіка розстановки, атак, мінусів і блоків волейбольної команди">
+            <div class="flip-photo infographic-frame" tabindex="0"
+                aria-label="Наведіть або торкніться інфографіку, щоб перевернути її">
+                <div class="flip-photo-inner">
+                    <div class="flip-photo-front">
+                        <img src="./Тактична інфографіка волейбольних команд.png"
+                            alt="Тактична інфографіка розстановки, атак, мінусів і блоків волейбольної команди">
+                    </div>
+                    <div class="flip-photo-back infographic-back">
+                        <span class="back-number">T</span>
+                        <h3>Тактична команда ліберо</h3>
+                        <p>Ліберо називає атакуючий варіант і блокування. Зв'язка передає м'яч за командою,
+                            а захисники переставляються в зону найімовірнішої атаки суперника.</p>
+                    </div>
+                </div>
             </div>
 
             <div class="tactic-cards">
@@ -124,6 +154,30 @@
             </div>
         </section>
     </main>
+
+    <script>
+        const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+        const sections = navLinks
+            .map((link) => document.querySelector(link.getAttribute('href')))
+            .filter(Boolean);
+
+        const setActiveLink = () => {
+            let currentId = sections[0]?.id;
+
+            sections.forEach((section) => {
+                if (section.getBoundingClientRect().top <= 180) {
+                    currentId = section.id;
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+            });
+        };
+
+        window.addEventListener('scroll', setActiveLink, { passive: true });
+        setActiveLink();
+    </script>
 </body>
 
 </html>

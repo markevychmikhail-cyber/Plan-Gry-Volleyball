@@ -24,45 +24,135 @@ body {
         linear-gradient(135deg, #edf7ff 0%, var(--cream) 100%);
 }
 
-nav {
+.main-nav {
     position: sticky;
     top: 0;
     z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 78px;
+    padding: 10px max(18px, calc((100% - 1180px) / 2));
     box-shadow: 0 8px 24px rgba(9, 20, 38, 0.16);
     background: rgba(9, 20, 38, 0.96);
     border-bottom: 3px solid var(--orange);
 }
 
-nav ul {
+.nav-brand {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0;
-    padding: 14px 20px;
-    list-style: none;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
 }
 
-nav li {
-    min-width: 110px;
-}
-
-nav a {
+.nav-brand strong,
+.nav-brand small {
     display: block;
-    padding: 10px 14px;
-    border-radius: 8px;
+}
+
+.nav-brand strong {
+    font-size: 17px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.nav-brand small {
+    margin-top: 2px;
+    color: #9fc8e8;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+}
+
+.ball-mark {
+    position: relative;
+    display: block;
+    width: 42px;
+    height: 42px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background:
+        linear-gradient(135deg, transparent 42%, white 43%, white 47%, transparent 48%),
+        var(--orange);
+    box-shadow: 0 0 18px rgba(242, 139, 48, 0.32);
+}
+
+.ball-mark::before,
+.ball-mark::after,
+.ball-mark i {
+    content: "";
+    position: absolute;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.ball-mark::before {
+    inset: 7px -5px 7px 12px;
+}
+
+.ball-mark::after {
+    inset: 7px 12px 7px -5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    min-width: 0;
+}
+
+.nav-links a {
+    position: relative;
+    display: block;
+    min-width: 92px;
+    padding: 9px 10px 8px;
+    border: 1px solid transparent;
+    border-radius: 12px;
     color: #dbeeff;
+    font-size: 13px;
     font-weight: 800;
     text-align: center;
     text-decoration: none;
-    transition: 180ms ease;
+    transition: 180ms ease, border-color 180ms ease;
 }
 
-nav a:hover,
-nav a:focus-visible {
+.nav-links a span {
+    display: block;
+    margin-bottom: 2px;
+    color: #76b4df;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    bottom: 4px;
+    left: 12px;
+    height: 2px;
+    border-radius: 99px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transition: transform 180ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a.active {
     color: white;
-    background: var(--blue);
+    border-color: rgba(67, 161, 223, 0.22);
+    background: linear-gradient(180deg, rgba(67, 161, 223, 0.20), rgba(23, 105, 170, 0.28));
     outline: none;
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after,
+.nav-links a.active::after {
+    transform: scaleX(1);
 }
 
 header {
@@ -108,9 +198,87 @@ section h2 {
     background: linear-gradient(145deg, #0b3b66, #1769aa);
 }
 
+.scheme-frame {
+    min-height: 470px;
+}
+
+.flip-photo {
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.flip-photo-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    transition: transform 700ms cubic-bezier(.2, .75, .25, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-photo:hover .flip-photo-inner,
+.flip-photo:focus-visible .flip-photo-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-photo-front,
+.flip-photo-back {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-photo-front {
+    display: grid;
+    place-items: center;
+}
+
+.flip-photo-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: clamp(20px, 5vw, 64px);
+    color: white;
+    text-align: center;
+    background:
+        linear-gradient(135deg, rgba(23, 105, 170, 0.96), rgba(9, 20, 38, 0.98)),
+        var(--blue-dark);
+    transform: rotateY(180deg);
+}
+
+.flip-photo-back h3 {
+    margin: 8px 0 12px;
+    font-size: clamp(24px, 4vw, 42px);
+}
+
+.flip-photo-back p {
+    max-width: 720px;
+    margin: 0;
+    font-size: clamp(15px, 2vw, 20px);
+    line-height: 1.55;
+}
+
+.back-number {
+    display: grid;
+    width: 62px;
+    height: 62px;
+    place-items: center;
+    border: 3px solid white;
+    border-radius: 50%;
+    color: white;
+    background: var(--orange);
+    font-size: 28px;
+    font-weight: 900;
+}
+
 .scheme-frame img {
     display: block;
     width: 100%;
+    height: 100%;
     max-height: 720px;
     object-fit: contain;
     border: 8px solid var(--blue-dark);
@@ -206,6 +374,7 @@ section h2 {
 
 .infographic-frame {
     margin-bottom: 18px;
+    min-height: 620px;
     overflow: hidden;
     border: 8px solid var(--blue-dark);
     border-radius: 20px;
@@ -215,6 +384,7 @@ section h2 {
 
 .infographic-frame img {
     width: 100%;
+    height: 100%;
     max-height: none;
     border: 0;
     border-radius: 10px;
@@ -259,17 +429,23 @@ section h2 {
 }
 
 @media (max-width: 700px) {
-    nav {
+    .main-nav {
         position: static;
-    }
-
-    nav ul {
-        justify-content: flex-start;
-        overflow-x: auto;
+        align-items: flex-start;
+        flex-direction: column;
+        min-height: auto;
         padding: 10px;
     }
 
-    nav li {
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 2px 2px 8px;
+        scrollbar-width: thin;
+    }
+
+    .nav-links a {
         min-width: 145px;
     }
 
@@ -288,6 +464,11 @@ section h2 {
 
     .scheme-frame {
         padding: 5px;
+    }
+
+    .scheme-frame,
+    .infographic-frame {
+        min-height: 390px;
     }
 
     .scheme-frame img {
