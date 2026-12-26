@@ -28,9 +28,9 @@ body {
     position: sticky;
     top: 0;
     z-index: 10;
-    display: flex;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
     gap: 18px;
     min-height: 78px;
     padding: 10px max(18px, calc((100% - 1180px) / 2));
@@ -97,9 +97,9 @@ body {
 }
 
 .nav-links {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(92px, 1fr));
     align-items: center;
-    justify-content: flex-end;
     gap: 5px;
     min-width: 0;
 }
@@ -432,14 +432,15 @@ section h2 {
     .main-nav {
         position: static;
         align-items: flex-start;
-        flex-direction: column;
+        grid-template-columns: 1fr;
         min-height: auto;
         padding: 10px;
     }
 
     .nav-links {
         width: 100%;
-        justify-content: flex-start;
+        display: grid;
+        grid-template-columns: repeat(6, 145px);
         overflow-x: auto;
         padding: 2px 2px 8px;
         scrollbar-width: thin;
