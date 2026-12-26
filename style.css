@@ -1,0 +1,315 @@
+:root {
+    --blue: #1769aa;
+    --blue-dark: #091426;
+    --blue-light: #43a1df;
+    --orange: #f28b30;
+    --cream: #fffaf2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--blue-dark);
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(67, 161, 223, 0.20), transparent 22rem),
+        linear-gradient(135deg, #edf7ff 0%, var(--cream) 100%);
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 8px 24px rgba(9, 20, 38, 0.16);
+    background: rgba(9, 20, 38, 0.96);
+    border-bottom: 3px solid var(--orange);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 14px 20px;
+    list-style: none;
+}
+
+nav li {
+    min-width: 110px;
+}
+
+nav a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #dbeeff;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    transition: 180ms ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: white;
+    background: var(--blue);
+    outline: none;
+}
+
+header {
+    padding: 42px 20px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 48px);
+}
+
+header p {
+    max-width: 680px;
+    margin: 10px auto 0;
+    color: #597087;
+    font-size: 17px;
+}
+
+main {
+    width: min(1180px, calc(100% - 32px));
+    margin: 12px auto 50px;
+}
+
+section {
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid rgba(23, 105, 170, 0.13);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 45px rgba(27, 62, 96, 0.12);
+}
+
+section h2 {
+    margin: 0 0 18px;
+    color: var(--blue-dark);
+    font-size: clamp(22px, 3vw, 32px);
+}
+
+.scheme-frame {
+    padding: 10px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #0b3b66, #1769aa);
+}
+
+.scheme-frame img {
+    display: block;
+    width: 100%;
+    max-height: 720px;
+    object-fit: contain;
+    border: 8px solid var(--blue-dark);
+    border-radius: 16px;
+    background: #0b3b66;
+    box-shadow: inset 0 0 0 3px white;
+}
+
+.intro {
+    margin: 18px 4px 4px;
+    color: #526274;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.tactics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 16px;
+}
+
+.tactics-grid article {
+    position: relative;
+    min-height: 220px;
+    padding: 24px 24px 24px 72px;
+    border: 1px solid rgba(23, 105, 170, 0.12);
+    border-radius: 18px;
+    background: #f8fbfd;
+    scroll-margin-top: 90px;
+}
+
+.tactics-grid article > span {
+    position: absolute;
+    left: 18px;
+    top: 22px;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    background: var(--blue);
+    font-weight: 900;
+}
+
+.tactics-grid h2 {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.tactics-grid p {
+    margin: 0;
+    color: #526274;
+    line-height: 1.65;
+}
+
+.role-summary h2 {
+    margin-bottom: 16px;
+}
+
+.role-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.role-list div {
+    display: flex;
+    min-height: 116px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px;
+    border-top: 4px solid var(--blue-light);
+    border-radius: 12px;
+    background: #edf7fe;
+}
+
+.role-list strong {
+    margin-bottom: 6px;
+    color: #175b8f;
+}
+
+.role-list span {
+    color: #5b6e80;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.infographic-section {
+    scroll-margin-top: 90px;
+}
+
+.infographic-frame {
+    margin-bottom: 18px;
+    overflow: hidden;
+    border: 8px solid var(--blue-dark);
+    border-radius: 20px;
+    background: #0b3b66;
+    box-shadow: 0 16px 35px rgba(9, 20, 38, 0.15);
+}
+
+.infographic-frame img {
+    width: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+    object-fit: contain;
+}
+
+.tactic-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.tactic-cards article {
+    padding: 20px;
+    border: 1px solid rgba(23, 105, 170, 0.12);
+    border-top: 5px solid var(--blue);
+    border-radius: 16px;
+    background: #f8fbfd;
+}
+
+.tactic-cards h3 {
+    margin: 0 0 12px;
+    color: #175b8f;
+    font-size: 20px;
+}
+
+.tactic-cards ol,
+.tactic-cards ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.tactic-cards li,
+.tactic-cards p {
+    color: #526274;
+    line-height: 1.6;
+}
+
+.tactic-cards li + li {
+    margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+    nav {
+        position: static;
+    }
+
+    nav ul {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 10px;
+    }
+
+    nav li {
+        min-width: 145px;
+    }
+
+    header {
+        padding-top: 26px;
+    }
+
+    main {
+        width: min(100% - 20px, 1180px);
+    }
+
+    section {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .scheme-frame {
+        padding: 5px;
+    }
+
+    .scheme-frame img {
+        border-width: 4px;
+        border-radius: 10px;
+    }
+
+    .tactics-grid {
+        grid-template-columns: 1fr;
+        padding: 8px;
+    }
+
+    .role-list {
+        grid-template-columns: 1fr;
+    }
+
+    .infographic-frame {
+        border-width: 4px;
+        border-radius: 12px;
+    }
+
+    .tactic-cards {
+        grid-template-columns: 1fr;
+    }
+}
