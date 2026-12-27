@@ -428,6 +428,60 @@ section h2 {
     margin-top: 8px;
 }
 
+.end-page-action {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 2px;
+}
+
+.end-page-button {
+    display: inline-flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 100%;
+    padding: 14px 18px 14px 24px;
+    border: 2px solid var(--orange);
+    border-radius: 999px;
+    color: white;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    box-shadow: 0 12px 28px rgba(23, 105, 170, 0.28);
+    font-size: 17px;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.end-page-button-arrow {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--blue-dark);
+    background: var(--orange);
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 180ms ease;
+}
+
+.end-page-button:hover,
+.end-page-button:focus-visible {
+    background: linear-gradient(135deg, #1f7ac0, #0d2a4b);
+    box-shadow: 0 16px 34px rgba(23, 105, 170, 0.38);
+    transform: translateY(-3px);
+    outline: none;
+}
+
+.end-page-button:hover .end-page-button-arrow,
+.end-page-button:focus-visible .end-page-button-arrow {
+    transform: translateX(4px);
+}
+
 @media (max-width: 700px) {
     .main-nav {
         position: static;
@@ -493,5 +547,16 @@ section h2 {
 
     .tactic-cards {
         grid-template-columns: 1fr;
+    }
+
+    .end-page-action {
+        grid-column: 1;
+    }
+
+    .end-page-button {
+        width: 100%;
+        min-height: 64px;
+        padding-left: 18px;
+        font-size: 15px;
     }
 }
